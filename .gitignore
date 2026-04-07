@@ -1,0 +1,18 @@
+# Mac
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Large ML files 
+# model.joblib (Commented out because it's small enough for GitHub and essential for the app to run out of the box)
+# historical_waste.csv (Also small enough to keep)
+
+# Node
+node_modules/
+dist/
+.npm
