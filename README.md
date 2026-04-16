@@ -1,40 +1,74 @@
 # Neural Food Waste Predictor
 
-An end-to-end Machine Learning web application designed to predict and analyze daily food waste generation based on environmental and operational variables.
+![Dashboard preview](./frontend/src/assets/hero.png)
 
-## Tech Stack
-* **Frontend**: React, TypeScript, Vite, Recharts, Lucide-React
-* **Styling**: Vanilla CSS (Custom modern Dark Mode Glassmorphism)
-* **Backend**: Python, FastAPI, Uvicorn
-* **Machine Learning**: `scikit-learn` (Artificial Neural Network - `MLPRegressor`), `numpy`, `pandas`
+Neural Food Waste Predictor is a full-stack machine learning dashboard for estimating daily food waste from operational and environmental inputs.
 
-## Why this Project?
-Food waste is a major global and economic issue, especially in large cafeterias, hospitals, and restaurants. By integrating real-time predictive analytics, we can preemptively adjust meal volumes based on weather variants, day-of-week cyclicality, and special events.
+The project combines a React frontend, a FastAPI backend, and an `MLPRegressor` model so users can explore both historical data and live inference from one interface.
 
-This app features:
-1. **Historical Data Analytics**: A generated pipeline simulating real-world metrics, visualized seamlessly on the client.
-2. **Artificial Neural Network**: A Multi-Layer Perceptron trained to find non-linear relationships in the features.
-3. **Live Inference Engine**: Tweak the sliders on the dashboard to immediately see predicted waste generation in kg via FastAPI back-end.
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/ymbawa26/FoodWasteApp)
 
-## Getting Started
+## Why This Project Exists
 
-### 1. Backend (Python/ML)
-Navigate to the `backend` folder and start the API:
+Food waste is expensive, environmentally harmful, and often driven by patterns that operators can only see after the fact.
+
+This project turns that problem into a product flow:
+
+- visualize historical waste behavior
+- retrain a model from generated operational data
+- change input conditions live
+- get an immediate waste prediction from the API
+
+## Stack
+
+- Frontend: React, TypeScript, Vite, Recharts
+- Backend: Python, FastAPI, Uvicorn
+- ML: scikit-learn `MLPRegressor`, NumPy, pandas
+- Styling: custom CSS
+
+## How To Try It
+
+### Option 1: Run locally
+
+Start the backend:
+
 ```bash
 cd backend
-python -m venv venv
+python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
-python train_model.py # Run the data generation and ML training pipeline
+python train_model.py
 uvicorn main:app --reload
 ```
 
-### 2. Frontend (React)
-Navigate to the `frontend` folder and start Vite:
+In a second terminal, start the frontend:
+
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Visit `http://localhost:5173` to interact with the dashboard.
+Then open `http://localhost:5173`.
+
+### Option 2: Run in Codespaces
+
+1. Click the Codespaces badge above.
+2. Open two terminals.
+3. Start the backend with the commands above.
+4. Start the frontend with the commands above.
+5. Open the forwarded Vite port.
+
+## What Is In The Repo
+
+- `frontend/` dashboard UI and charts
+- `backend/main.py` FastAPI inference API
+- `backend/train_model.py` synthetic data generation and model training
+- `backend/model.joblib` trained model artifact
+- `backend/historical_waste.csv` demo dataset
+
+## Current Status
+
+This repository is a local demo project rather than a hosted production app.
+
+The product flow is real and runnable, but there is no public deployment URL configured here yet. The fastest ways to evaluate it are local setup or GitHub Codespaces.
