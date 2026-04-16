@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neural Food Waste Predictor Demo</title>
+    <meta
+      name="description"
+      content="Public browser demo for the Neural Food Waste Predictor, a dashboard for estimating daily food waste from operational inputs."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Neural Food Waste Predictor</p>
+          <h1>Estimate food waste in real time from a browser-only dashboard.</h1>
+          <p class="lede">
+            This hosted demo keeps the product accessible from any computer by running a deterministic,
+            in-browser version of the repo's waste logic and analytics flow.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#predictor">Try the predictor</a>
+            <a class="button button-secondary" href="https://github.com/ymbawa26/FoodWasteApp">View source</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <p class="panel-label">Demo notes</p>
+          <ul class="fact-list">
+            <li>Runs fully client-side for fast public access</li>
+            <li>Uses the same waste drivers as the training pipeline</li>
+            <li>Shows live predictions and synthetic historical analytics</li>
+            <li>Local repo still contains the React + FastAPI + scikit-learn implementation</li>
+          </ul>
+        </aside>
+      </header>
+
+      <main class="content-grid">
+        <section class="card chart-card">
+          <div class="section-heading">
+            <p class="step">Historical view</p>
+            <h2>Recent waste pattern snapshot</h2>
+          </div>
+
+          <svg id="chart" viewBox="0 0 720 280" role="img" aria-label="Historical food waste line chart">
+            <rect x="0" y="0" width="720" height="280" rx="20"></rect>
+            <g id="grid-lines"></g>
+            <g id="axis-labels"></g>
+            <polyline id="chart-line" fill="none" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          </svg>
+
+          <p class="chart-note">
+            The public demo synthesizes a stable historical window using the same operational factors as the training script.
+          </p>
+        </section>
+
+        <section class="card insight-card">
+          <div class="section-heading">
+            <p class="step">Model framing</p>
+            <h2>What drives waste in this demo</h2>
+          </div>
+          <ul class="metric-list">
+            <li><strong>Meals served:</strong> higher meal volume increases the waste baseline.</li>
+            <li><strong>Day of week:</strong> weekend service adds extra buffet-style waste pressure.</li>
+            <li><strong>Temperature:</strong> hotter days increase spoilage risk.</li>
+            <li><strong>Special event:</strong> events create the biggest over-preparation jump.</li>
+          </ul>
+        </section>
+
+        <section id="predictor" class="card predictor-card">
+          <div class="section-heading">
+            <p class="step">Live prediction</p>
+            <h2>Adjust the operating conditions</h2>
+          </div>
+
+          <div class="control-grid">
+            <label class="control">
+              <span>Temperature <strong id="temperature-value">25°C</strong></span>
+              <input id="temperature-input" type="range" min="10" max="38" step="1" value="25" />
+            </label>
+
+            <label class="control">
+              <span>Meals served <strong id="meals-value">500</strong></span>
+              <input id="meals-input" type="range" min="200" max="1500" step="25" value="500" />
+            </label>
+
+            <label class="control">
+              <span>Day of week <strong id="day-value">Monday</strong></span>
+              <input id="day-input" type="range" min="0" max="6" step="1" value="0" />
+            </label>
+
+            <label class="toggle">
+              <span>Special event</span>
+              <button id="event-toggle" class="toggle-button" type="button" aria-pressed="false">No</button>
+            </label>
+          </div>
+        </section>
+
+        <section class="card result-card">
+          <div class="section-heading">
+            <p class="step">Predicted output</p>
+            <h2>Estimated waste today</h2>
+          </div>
+
+          <div class="prediction-wrap">
+            <div class="prediction-value">
+              <span id="prediction-number">60.0</span>
+              <span class="prediction-unit">kg</span>
+            </div>
+            <p id="prediction-summary" class="prediction-summary"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

@@ -6,6 +6,8 @@ Neural Food Waste Predictor is a full-stack machine learning dashboard for estim
 
 The project combines a React frontend, a FastAPI backend, and an `MLPRegressor` model so users can explore both historical data and live inference from one interface.
 
+[Try the browser demo](https://ymbawa26.github.io/FoodWasteApp/)
+
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/ymbawa26/FoodWasteApp)
 
 ## Why This Project Exists
@@ -59,6 +61,12 @@ Then open `http://localhost:5173`.
 4. Start the frontend with the commands above.
 5. Open the forwarded Vite port.
 
+### Option 3: Use the browser demo
+
+If you want a fast product walkthrough from another computer, use the public browser demo above.
+
+That hosted demo runs a deterministic client-side version of the waste logic for easy access, while the full local repo still contains the React frontend, FastAPI API, and trained scikit-learn model artifact.
+
 ## What Is In The Repo
 
 - `frontend/` dashboard UI and charts
@@ -69,6 +77,6 @@ Then open `http://localhost:5173`.
 
 ## Current Status
 
-This repository is a local demo project rather than a hosted production app.
+This repository now has a lightweight public browser demo plus a fuller local stack implementation.
 
-The product flow is real and runnable, but there is no public deployment URL configured here yet. The fastest ways to evaluate it are local setup or GitHub Codespaces.
+The browser demo is the easiest public entry point, while the local repo remains the more complete engineering version.
